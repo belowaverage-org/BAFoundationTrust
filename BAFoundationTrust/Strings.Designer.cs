@@ -106,11 +106,29 @@ namespace BAFoundationTrust {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Chain is less than 2 elements..
+        ///   Looks up a localized string similar to Failed to open file..
         /// </summary>
-        internal static string Error_1005 {
+        internal static string Error_1006 {
             get {
-                return ResourceManager.GetString("Error_1005", resourceCulture);
+                return ResourceManager.GetString("Error_1006", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to read signature..
+        /// </summary>
+        internal static string Error_1007 {
+            get {
+                return ResourceManager.GetString("Error_1007", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid signature..
+        /// </summary>
+        internal static string Error_1008 {
+            get {
+                return ResourceManager.GetString("Error_1008", resourceCulture);
             }
         }
         

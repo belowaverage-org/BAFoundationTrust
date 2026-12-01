@@ -1,8 +1,10 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
+using Microsoft.Security.Extensions;
 
-namespace BAFoundationTrust { 
+namespace BAFoundationTrust {
+    
     public static class Worker
     {
         public static int Run(string[] Arguments)
@@ -54,17 +56,28 @@ namespace BAFoundationTrust {
             if (Arguments.Length == 0) return 0;
             if (!File.Exists(Arguments[0])) return 1000;
 
-            X509Certificate2 signatureCert;
+            FileStream fs;
             try
             {
-#pragma warning disable SYSLIB0057
-                signatureCert = new(Arguments[0]);
-#pragma warning restore SYSLIB0057
+                fs = File.Open(Arguments[0], FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            } 
+            catch
+            {
+                return 1006;
+            }
+            FileSignatureInfo fsi;
+            try
+            {
+                fsi = FileSignatureInfo.GetFromFileStream(fs);
+                fs.Close();
             }
             catch
             {
-                return 1001;
+                return 1007;
             }
+
+            if (fsi.SigningCertificate == null) return 1001;
+            if (fsi.State == SignatureState.Invalid) return 1008;
 
             X509Chain chain = new();
             chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
@@ -74,9 +87,8 @@ namespace BAFoundationTrust {
             chain.ChainPolicy.UrlRetrievalTimeout = TimeSpan.FromSeconds(3);
             chain.ChainPolicy.CustomTrustStore.Add(rootCACert);
 
-            if (!chain.Build(signatureCert)) return 1002;
+            if (!chain.Build(fsi.SigningCertificate)) return 1002;
             if (!chain.ChainElements[^1].Certificate.RawData.SequenceEqual(rootCACert.RawData)) return 1003;
-            if (chain.ChainElements.Count <= 1) return 1005;
 
             if (!Arguments.Contains("/VerifyIntegrityOnly"))
             {
