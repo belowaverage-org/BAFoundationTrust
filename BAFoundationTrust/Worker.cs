@@ -76,6 +76,7 @@ namespace BAFoundationTrust {
 
             if (!chain.Build(signatureCert)) return 1002;
             if (!chain.ChainElements[^1].Certificate.RawData.SequenceEqual(rootCACert.RawData)) return 1003;
+            if (chain.ChainElements.Count <= 1) return 1005;
 
             if (!Arguments.Contains("/VerifyIntegrityOnly"))
             {

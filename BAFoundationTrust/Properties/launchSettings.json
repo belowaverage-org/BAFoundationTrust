@@ -2,7 +2,7 @@
   "profiles": {
     "BABootstrap": {
       "commandName": "Project",
-      "commandLineArgs": "C:\\WinBox.exe"
+      "commandLineArgs": "C:\\Users\\dylan\\source\\repos\\belowaverage-org\\SuperGrate\\SuperGrate\\bin\\Debug\\SuperGrate.exe"
     }
   }
 }

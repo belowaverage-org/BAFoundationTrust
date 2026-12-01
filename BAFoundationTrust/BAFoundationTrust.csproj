@@ -22,14 +22,13 @@
 		<AssemblyTitle>$(Description)</AssemblyTitle>
 		<ProduceReferenceAssembly>False</ProduceReferenceAssembly>
 		<Title>$(Company) Foundation Trust</Title>
+		<IncludeSymbols>True</IncludeSymbols>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 	  <DebugType>none</DebugType>
-	  <Deterministic>False</Deterministic>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
 	  <DebugType>none</DebugType>
-	  <Deterministic>False</Deterministic>
 	</PropertyGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="below-average-Root-CA.crt" />

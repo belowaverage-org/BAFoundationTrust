@@ -106,6 +106,15 @@ namespace BAFoundationTrust {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Chain is less than 2 elements..
+        /// </summary>
+        internal static string Error_1005 {
+            get {
+                return ResourceManager.GetString("Error_1005", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not verify the integrity of this application..
         /// </summary>
         internal static string Prefix {
